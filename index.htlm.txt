@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JEE MAINS 1st SESSION Countdown</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #c9e8ff; /* Light Blue Background */
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    h1 {
+        font-size: 60px;
+        margin-top: 40px;
+        font-family: "Georgia", serif;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .countdown {
+        margin-top: 30px;
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .unit {
+        text-align: center;
+    }
+
+    .label {
+        margin-top: 10px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .box {
+        width: 95px;
+        height: 115px;
+        background: #2b2b2b;
+        color: white;
+        font-size: 55px;
+        font-weight: bold;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .colon {
+        font-size: 55px;
+        font-weight: bold;
+        margin-top: -20px;
+    }
+
+    footer {
+        margin-top: 40px;
+        font-size: 22px;
+        font-weight: 600;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>JEE MAINS 1st SESSION</h1>
+
+<div class="countdown">
+
+    <div class="unit">
+        <div class="box" id="days">00</div>
+        <div class="label">Days</div>
+    </div>
+
+    <div class="colon">:</div>
+
+    <div class="unit">
+        <div class="box" id="hours">00</div>
+        <div class="label">Hours</div>
+    </div>
+
+    <div class="colon">:</div>
+
+    <div class="unit">
+        <div class="box" id="minutes">00</div>
+        <div class="label">Minutes</div>
+    </div>
+
+    <div class="colon">:</div>
+
+    <div class="unit">
+        <div class="box" id="seconds">00</div>
+        <div class="label">Seconds</div>
+    </div>
+
+</div>
+
+<footer id="examDate"></footer>
+
+<script>
+    const target = new Date("January 21, 2026 00:00:00").getTime();
+
+    document.getElementById("examDate").innerText =
+        "Wednesday, January 21, 2026";
+
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").innerHTML = d.toString().padStart(2, "0");
+        document.getElementById("hours").innerHTML = h.toString().padStart(2, "0");
+        document.getElementById("minutes").innerHTML = m.toString().padStart(2, "0");
+        document.getElementById("seconds").innerHTML = s.toString().padStart(2, "0");
+    }, 1000);
+</script>
+
+</body>
+</html>
+
